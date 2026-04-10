@@ -1,0 +1,101 @@
+# config.yaml
+
+# Whether to use CUDA (GPU) for training
+Cuda: true
+
+# Random seed for reproducibility
+seed: 11
+
+# Whether to use distributed training (multi-GPU)
+distributed: false
+
+# Whether to use SyncBatchNorm (effective in distributed training)
+sync_bn: false
+
+# Whether to use mixed precision training (requires PyTorch >= 1.7.1)
+fp16: false
+
+# Number of channels in input images (e.g., number of bands in hyperspectral images)
+in_channels: 12
+
+# Number of classification categories
+num_classes: 2
+
+## Experiment model name
+model_type: MSM_RoadNet
+
+# Backbone network name, options: 'resnet50', 'vgg', etc.
+backbone: ""
+
+# Whether to use pretrained weights of backbone network (ImageNet)
+pretrained: false
+
+# Model weights path, empty means no model to load
+model_path: ""
+
+# Input image size, must be a multiple of 32, format [height, width]
+input_shape: [128, 128]
+
+
+# Initial training epochs (can be used for resuming training)
+init_epoch: 0
+
+# Whether to enable frozen training phase (freeze backbone first, then unfreeze all parameters)
+freeze_train: false
+
+# Total number of training epochs
+unfreeze_epoch: 200
+
+# Batch size for unfrozen training phase
+unfreeze_batch_size: 4
+
+# Number of epochs for frozen training phase (freeze backbone)
+freeze_epoch: 50
+
+# Batch size for frozen training phase
+freeze_batch_size: 8
+
+# Optimizer type: 'adam' or 'sgd'
+optimizer_type: adam
+
+# Momentum parameter in optimizer
+momentum: 0.9
+
+# Weight decay (L2 regularization coefficient)
+weight_decay: 0
+
+# Learning rate decay method: 'cos' (cosine annealing) or 'step'
+lr_decay_type: cos
+
+# Initial learning rate
+init_lr: 0.0001
+
+# Minimum learning rate (default is Init_lr * 0.01)
+min_lr: 0.000001
+
+# Save model every N epochs
+save_period: 10
+
+# Directory for logs and model saving
+save_dir: logs/MSM_RoadNet
+
+# Whether to perform validation set evaluation during training
+eval_flag: true
+
+# Evaluate mAP on validation set every N epochs
+eval_period: 5
+
+# Dataset path (must contain train.txt and val.txt)
+VOCdevkit_path: datasets/final
+
+# Whether to use Dice Loss (suitable for class imbalance)
+dice_loss: true
+
+# Whether to use Focal Loss (suitable for severe positive/negative sample imbalance)
+focal_loss: false
+
+# Whether to use edge auxiliary loss (edge loss)
+edge_loss: false
+
+# Number of data loading threads (generally set to number of CPU cores)
+num_workers: 4
