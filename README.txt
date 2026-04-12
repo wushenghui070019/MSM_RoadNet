@@ -82,6 +82,10 @@ Model Architecture
 - Input: High-resolution remote sensing images (128x128 default)
 - Output: Binary road segmentation masks
 
+Model weights are available at the following link: https://pan.baidu.com/s/18JO3_QHaWTXzkKFrMXBclQ?pwd=qcup
+
+Extraction Code: qcup
+
 Citation
 --------
 If you use this code in your research, please cite:
